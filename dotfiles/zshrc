@@ -1,0 +1,24 @@
+# Managed by dev-workstation repo. Local overrides go in ~/.zshrc.local
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Homebrew (Linux or macOS)
+for b in /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew" /opt/homebrew/bin/brew; do
+  [[ -x $b ]] && { eval "$($b shellenv)"; break; }
+done
+export PATH="$HOME/.local/bin:$PATH"
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+DISABLE_AUTO_TITLE="true"
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting web-search)
+source $ZSH/oh-my-zsh.sh
+
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+(( $+commands[kubectl] )) && source <(kubectl completion zsh)
+(( $+commands[atuin] ))   && eval "$(atuin init zsh)"
+alias k=kubectl
+alias tf=tofu
+
+[[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local
