@@ -21,5 +21,21 @@ Or tell Kiro: *"Clone https://github.com/yoplait/dev-workstation and run install
 
 Machine-specific shell config goes in `~/.zshrc.local`.
 
+## Verify the installation
+
+Open a new terminal so the shell loads the installed configuration. Choose
+`MesloLGS NF` in your terminal settings, then run:
+
+```bash
+zsh --version
+brew --version
+tofu version
+terraform version
+kubectl version --client
+```
+
+The `terraform` command should report OpenTofu. If a tool is missing, check
+the installer output for a `Failed packages:` line.
+
 ## Ubuntu 14.04 caveat
 14.04 is end of life and below Homebrew's supported baseline (old glibc, git, curl, zsh 5.0). Expect some formulae to compile from source or fail. The script reports failures at the end. If you can, use a 20.04+ WorkSpaces bundle.
