@@ -39,3 +39,7 @@ the installer output for a `Failed packages:` line.
 
 ## Ubuntu 14.04 caveat
 14.04 is end of life and below Homebrew's supported baseline (old glibc, git, curl, zsh 5.0). Expect some formulae to compile from source or fail. The script reports failures at the end. If you can, use a 20.04+ WorkSpaces bundle.
+
+## Releases
+
+See the [changelog](CHANGELOG.md), [GitHub releases](https://github.com/yoplait/dev-workstation/releases), and [release guide](RELEASING.md).
