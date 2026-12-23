@@ -4,9 +4,14 @@ _Generated from Git history by `make changelog`. See [RELEASING.md](RELEASING.md
 
 ## Releases (git tags)
 
-_No releases yet._
+- **[`v0.1.0`](https://github.com/yoplait/dev-workstation/releases/tag/v0.1.0)** — 2026-12-23
 
 ## 2026-12-23
+
+_Releases tagged on this date: [`v0.1.0`](https://github.com/yoplait/dev-workstation/releases/tag/v0.1.0)_
+
+### Features
+- release: automate the changelog and GitHub releases (#4) ([`cf3eccf`](https://github.com/yoplait/dev-workstation/commit/cf3eccfcceca34ceffa3efd734c3544f8fff60d9))
 
 ### Other changes
 - Document how to verify the workstation installation (#1) ([`433a077`](https://github.com/yoplait/dev-workstation/commit/433a077b58b1aa6cb9a97a0e18a8cc3f12bd8aa0))
