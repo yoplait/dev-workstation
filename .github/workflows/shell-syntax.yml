@@ -1,0 +1,17 @@
+name: Shell syntax
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n install.sh
+      - run: zsh -n dotfiles/zshrc && zsh -n dotfiles/p10k.zsh
