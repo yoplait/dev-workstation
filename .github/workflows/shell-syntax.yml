@@ -1,0 +1,19 @@
+name: Shell syntax
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n install.sh
+      - name: Install Zsh
+        run: sudo apt-get update && sudo apt-get install -y zsh
+      - run: zsh -n dotfiles/zshrc && zsh -n dotfiles/p10k.zsh
